@@ -1,16 +1,30 @@
 {
   "name": "explain-cli",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Explain CLI is a command-line tool that reads a text file and uses the Google Gemini API to generate an explanation of its purpose, functionality, key features, possible improvements, and a summary.",
+  "main": "./dist/server.js",
+  "bin": {
+    "explain": "./dist/index.js"
   },
-  "keywords": [],
-  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "watch": "npx tsc --watch"
+  },
+  "keywords": [
+    "CLI",
+    "explain-CLI",
+    "typescript",
+    "AI-integration"
+  ],
+  "type": "module",
   "dependencies": {
     "@google/genai": "^3.12.0",
     "chalk": "^6.0.1",
-    "commander": "^15.1.0"
+    "commander": "^15.1.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ts-node": "^10.9.2"
   }
 }
