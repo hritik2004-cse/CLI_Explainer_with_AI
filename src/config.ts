@@ -1,18 +1,25 @@
 import dotenv from "dotenv";
-import path from "path";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const envPath = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../.env",
+);
 
 dotenv.config({
+  path: envPath,
   quiet: true,
 });
 
-const { API_KEY } = process.env;
+const { GEMINI_API_KEY } = process.env;
 
-if (!API_KEY) {
+if (!GEMINI_API_KEY) {
   throw new Error("API key is not defined");
 }
 
 const env = {
-  apiKey: API_KEY,
+  apiKey: GEMINI_API_KEY,
 };
 
 export default env;
